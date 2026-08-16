@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>STUDYOS — Your study, elevated.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div id="toast-root"></div>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <span>STUDYOS</span>
+    </div>
+    <div class="auth-grid">
+      <div class="auth-copy">
+        <p class="eyebrow">THE STUDENT OPERATING SYSTEM</p>
+        <h1>Study with<br><em>clarity.</em></h1>
+        <p class="auth-sub">One calm place for your classes, tasks, focus sessions and an AI tutor that explains things the way you need them explained.</p>
+        <div class="trust-row"><span>● Personal</span><span>● Focused</span><span>● AI-powered</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <div>
+            <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+            <h2 id="auth-title">Sign in to STUDYOS</h2>
+          </div>
+          <div class="secure-dot" title="Secure session"></div>
+        </div>
+        <form id="auth-form">
+          <label id="name-wrap" class="field hidden">Name<input id="auth-name" type="text" placeholder="Your name" autocomplete="name"></label>
+          <label class="field">Email<input id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+          <label class="field">Password<input id="auth-password" type="password" placeholder="••••••••" required autocomplete="current-password"></label>
+          <button class="primary-btn wide" type="submit"><span id="auth-submit">Continue</span><b>↗</b></button>
+        </form>
+        <button class="text-btn" id="auth-switch">New here? Create your account</button>
+        <p class="auth-note" id="auth-note">Your data stays tied to your student account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="app-screen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small"><span></span><span></span><span></span></div><strong>STUDYOS</strong></div>
+      <nav>
+        <button class="nav-item active" data-page="home"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-page="ai"><span>✦</span>AI Tutor</button>
+        <button class="nav-item" data-page="tasks"><span>✓</span>Tasks</button>
+        <button class="nav-item" data-page="focus"><span>◷</span>Focus</button>
+        <button class="nav-item" data-page="subjects"><span>◈</span>Subjects</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-icon">✦</div>
+          <div><b>Need help?</b><small>Ask your AI tutor</small></div>
+        </div>
+        <button class="profile-mini" id="profile-btn"><span id="avatar">K</span><div><b id="user-name">Student</b><small id="user-email">student</small></div><i>⋯</i></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark small"><span></span><span></span><span></span></div><b>STUDYOS</b></div>
+        <div class="topbar-right"><span class="live-pill"><i></i> Your space</span><button class="icon-btn" id="top-ai" aria-label="Open AI">✦</button><button class="avatar-btn" id="top-profile">K</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="hero-row">
+            <div>
+              <p class="eyebrow">YOUR DASHBOARD</p>
+              <h1>Good to see you, <span id="hero-name">Student</span>.</h1>
+              <p class="muted">Let's make today's study session count.</p>
+            </div>
+            <button class="primary-btn" data-go="ai">Ask a doubt <b>✦</b></button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card featured"><span class="stat-label">FOCUS TIME</span><strong id="stat-focus">0m</strong><div class="stat-foot"><span class="trend">Today</span><span>Actual sessions</span></div></article>
+            <article class="stat-card"><span class="stat-label">TASKS DONE</span><strong id="stat-tasks">0</strong><div class="progress-line"><i id="task-progress"></i></div><div class="stat-foot"><span>Completed</span><span id="task-total">0 total</span></div></article>
+            <article class="stat-card"><span class="stat-label">STREAK</span><strong id="stat-streak">0 <small>days</small></strong><div class="streak-dots" id="streak-dots"></div><div class="stat-foot"><span>Consistency</span><span>Keep going</span></div></article>
+            <article class="stat-card"><span class="stat-label">LEVEL</span><strong id="stat-level">01</strong><div class="xp-line"><i id="xp-progress"></i></div><div class="stat-foot"><span id="stat-xp">0 XP</span><span>Next level</span></div></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel ai-hero">
+              <div class="panel-top"><div><span class="pill purple">AI TUTOR</span><h2>Stuck on something?</h2><p>Don't search ten tabs. Ask STUDYOS and get an explanation built around your level.</p></div><div class="ai-orb">✦</div></div>
+              <div class="suggestions">
+                <button data-prompt="Explain Newton's laws in a simple way">Explain a concept <span>→</span></button>
+                <button data-prompt="Give me a practice question based on what I am studying">Give me a practice question <span>→</span></button>
+                <button data-prompt="Help me understand this step by step">Break down a problem <span>→</span></button>
+              </div>
+              <button class="ghost-btn" data-go="ai">Open AI Tutor <span>↗</span></button>
+            </article>
+            <article class="panel today-panel">
+              <div class="panel-heading"><div><span class="eyebrow">TODAY</span><h3>Your next move</h3></div><button class="plus-btn" data-go="tasks">+</button></div>
+              <div id="today-list" class="empty-state"><span>✓</span><b>Nothing scheduled yet</b><small>Add a task and it will appear here.</small></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-ai">
+          <div class="ai-layout">
+            <div class="ai-main">
+              <div class="ai-header"><div><span class="pill purple">STUDYOS AI</span><h1>Your personal tutor.</h1><p>Ask anything. We'll explain it, not just answer it.</p></div><div class="mode-select"><button class="mode active">Teach</button><button class="mode">Practice</button><button class="mode">Quick</button></div></div>
+              <div id="chat" class="chat"></div>
+              <div class="composer-wrap">
+                <div class="composer-tools"><button id="attach-btn">＋ Image</button><span>AI can make mistakes. Check important answers.</span></div>
+                <textarea id="prompt" rows="1" placeholder="Ask a doubt, paste a question, or describe what you're stuck on…"></textarea>
+                <div class="composer-bottom"><span class="kbd">Enter ↵</span><button id="send-btn" class="send-btn">Ask <b>✦</b></button></div>
+                <input id="image-input" type="file" accept="image/*" hidden>
+              </div>
+            </div>
+            <aside class="ai-side">
+              <div class="side-section"><span class="eyebrow">HOW IT TEACHES</span><div class="teach-step"><b>01</b><span>Understand your question</span></div><div class="teach-step"><b>02</b><span>Explain it at your level</span></div><div class="teach-step"><b>03</b><span>Give an example</span></div><div class="teach-step"><b>04</b><span>Check your understanding</span></div></div>
+              <div class="side-section"><span class="eyebrow">RECENT</span><div id="recent-chat" class="recent-list"><span class="muted">Your questions will appear here.</span></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="section-head"><div><span class="eyebrow">TASKS</span><h1>Keep moving.</h1><p>Small wins compound.</p></div><button class="primary-btn" id="add-task-btn">+ Add task</button></div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+
+        <section class="page" id="page-focus">
+          <div class="focus-shell">
+            <div class="focus-copy"><span class="eyebrow">FOCUS MODE</span><h1>Protect your attention.</h1><p>Put your phone away. Pick one thing. Give it your full attention.</p><div class="focus-modes"><button class="focus-preset active" data-min="25">25 min</button><button class="focus-preset" data-min="50">50 min</button><button class="focus-preset" data-min="90">90 min</button></div></div>
+            <div class="timer-card"><div class="timer-ring"><svg viewBox="0 0 220 220"><circle class="ring-bg" cx="110" cy="110" r="96"></circle><circle id="timer-progress" class="ring-progress" cx="110" cy="110" r="96"></circle></svg><div><strong id="timer">25:00</strong><span>FOCUS</span></div></div><button id="timer-btn" class="primary-btn wide">Start session</button><button id="reset-timer" class="text-btn">Reset</button></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-subjects">
+          <div class="section-head"><div><span class="eyebrow">SUBJECTS</span><h1>Your learning map.</h1><p>Progress comes from what you actually do.</p></div></div>
+          <div id="subject-grid" class="subject-grid"></div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div id="task-modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="task-close">×</button><span class="eyebrow">NEW TASK</span><h2>Add something worth finishing.</h2><form id="task-form"><label class="field">Task<input id="task-title" required placeholder="e.g. Revise cell structure"></label><label class="field">Subject<select id="task-subject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Other</option></select></label><button class="primary-btn wide">Create task <b>→</b></button></form></div></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
